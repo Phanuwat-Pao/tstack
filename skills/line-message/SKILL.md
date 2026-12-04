@@ -40,9 +40,10 @@ Messaging API allows 5,000. Stay at 5,000 or under so the text also fits a
 bot or Official Account message.
 
 1. Write the message to `~/.cache/line-message/<timestamp>.txt`.
-2. Run `node <this skill's directory>/scripts/count.mjs <file>` (use its
-   absolute path). It prints `<count> / 5000`.
-3. If it exits non-zero, tighten the wording and count again. Cut repetition
+2. Count it as UTF-16 code units, which is a JavaScript string's `length`,
+   after dropping trailing newlines. The message must not contain three
+   backticks, which would break the copy block.
+3. If it is over 5,000, tighten the wording and count again. Cut repetition
    and background first. Keep every fact the reader must act on. Only if it
    still does not fit, tell the user in one line what you left out.
 

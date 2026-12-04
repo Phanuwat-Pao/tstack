@@ -40,8 +40,6 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
-- `node` for `line-message`'s `count.mjs` and `stack-audit`'s
-  `stack-diff.mjs` scripts.
 - `stack-audit` compares against a template repo. Name yours in your
   `CLAUDE.md` or `AGENTS.md`; without one it uses `~/create-t3-turbo`. Its
   skeleton check runs the app and needs a browser tool, such as the repo's

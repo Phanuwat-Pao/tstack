@@ -31,22 +31,49 @@ each repo you audited.
 
 ## 1. Dependencies and tooling
 
-Run `node <this skill's directory>/scripts/stack-diff.mjs <template> <repo>`
-(absolute path). It reads only tracked `package.json` files inside the
-workspace globs, resolves `catalog:` versions, and prints:
+Compare the repo's `package.json` files with the template's. Read only
+tracked files in the workspaces that `pnpm-workspace.yaml` lists (or
+`workspaces` in the root `package.json`), so vendored code and fixtures do
+not count. A `catalog:` version comes from the `catalog:` or `catalogs:`
+section of `pnpm-workspace.yaml`. Check:
 
-- package manager, lockfiles, root config files and root scripts that differ
-- packages the template replaced (react-hook-form, tRPC, Prisma, ESLint and
-  so on), with what the template uses instead
-- template packages the repo has one or more majors behind
-- core stack packages the repo lacks, then every other template package it
-  lacks
-- shared packages pinned per workspace instead of through the catalog
+- `packageManager`, the lockfiles (only `pnpm-lock.yaml`) and `engines.node`
+- the template's root files the repo lacks: `pnpm-workspace.yaml`,
+  `turbo.json`, `lefthook.yml`, `oxlint.config.ts`, `oxfmt.config.ts`,
+  `AGENTS.md`, `t3.json`, `idp.yaml`
+- the root scripts `check`, `check:fix`, `typecheck`, `lint:ws` and `build`
+  where they differ from the template's
+- packages the template replaced:
 
-Judge each line. A missing core package can be correct: an app without a
-database has no Drizzle. Say which lines are real drift and which are
-features the repo does not need. Never report "other packages missing" one by
-one; summarize them.
+  | Repo uses | Template uses |
+  | --- | --- |
+  | react-hook-form, `@hookform/*`, formik, final-form | `@tanstack/react-form` |
+  | `@trpc/*` | `@orpc/*` |
+  | next-auth, `@auth/*`, lucia, `@clerk/*` | better-auth |
+  | prisma, typeorm, sequelize, mongoose | drizzle-orm |
+  | swr | `@tanstack/react-query` |
+  | AG Grid, MUI DataGrid, react-data-table-component, Mantine or Material React Table, react-table 7 | `@tanstack/react-table` with the shadcn data table |
+  | next-intl, react-intl, `@lingui/*` | i18next and react-i18next |
+  | yup, joi, valibot, superstruct | zod |
+  | moment, dayjs, luxon | date-fns |
+  | ESLint, Prettier, Biome | ultracite (oxlint and oxfmt) |
+  | husky, lint-staged | lefthook |
+  | tailwindcss-animate | tw-animate-css |
+  | `@radix-ui/react-form` | the UI package's TanStack Form hook |
+
+- template packages the repo has a major or more behind (for `0.x`, the
+  minor counts as the major)
+- core packages the repo lacks: next, react, `@orpc/server`, `@orpc/client`,
+  `@orpc/tanstack-query`, `@tanstack/react-query`, `@tanstack/react-form`,
+  better-auth, drizzle-orm, zod, tailwindcss, i18next, react-i18next, turbo,
+  ultracite, oxlint, oxfmt, lefthook, typescript, vitest, expo
+- packages several workspaces share but pin each on their own instead of
+  through the catalog
+
+Judge each difference. A missing core package can be correct: an app without
+a database has no Drizzle. Say which differences are real drift and which are
+features the repo does not need. Summarize the other template packages the
+repo lacks; never list them one by one.
 
 Also check the template's guards in the repo, because they exist for
 outages that already happened:
