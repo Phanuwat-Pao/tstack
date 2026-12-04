@@ -143,8 +143,8 @@ Read each one next to the content it stands in for. Findings:
 - a skeleton built from hand-made `animate-pulse` divs instead of the shared
   `Skeleton`
 - a skeleton that does not match what it stands in for: a card for a table,
-  fewer columns, fewer rows than the page size, no header, filters or pager
-  when the loaded page has them, or blocks of another height
+  other columns, no header, filters or pager when the loaded page has them,
+  or blocks and rows of another height
 - a list page that does not pass `loading` to the shared `DataTable`
 
 ### On screen
@@ -184,9 +184,9 @@ list page from section 2, each detail page, and each page with a
 4. Judge both loading shots against the loaded one:
    - Same frame: header, sidebar, title, filters and pager in the same
      places.
-   - Same shape: a table skeleton has the same columns and as many rows as
-     the page size, a card grid has cards of the same size, a form has the
-     same fields.
+   - Same shape: a table skeleton has the same columns and rows of the same
+     height, a card grid has cards of the same size, a form has the same
+     fields. The row count can differ, because the data decides it.
    - Nothing moves: layout shift at most 0.1 (Google's "good" limit) and
      about the same page height. More than that means the skeleton has the
      wrong size.
