@@ -11,8 +11,9 @@ right.
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never run
-both on the same PR. Every watcher on a GitHub account shares one rate limit.
+per PR: `watch_pull_request` in T3 Code, `gh pr checks --watch` everywhere
+else. Never run both on the same PR. Every watcher on a GitHub account shares
+one rate limit.
 
 ### In T3 Code: `watch_pull_request`
 
@@ -35,33 +36,37 @@ branch conflicts.
   watch again. If `remaining` is near 0, wait for `reset` with one background
   command, then watch again. Never watch again in a tight loop.
 
-### Everywhere else: `pr-wait`
+### Everywhere else: `gh pr checks --watch`
 
-Wait with `scripts/pr-wait` from this skill's directory (use its absolute
-path).
+Wait for CI with one background command, so its exit wakes you:
 
 ```bash
-pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
+gh pr checks <pr> --watch --fail-fast --required
 ```
 
-It prints one line per real event. It exits 0 when the `--until` condition is
-met or the PR merges, 1 when it needs you (a required check failed, conflicts,
-unresolved threads, PR closed), and 2 on bad input.
+Leave out `--required` when the base branch requires no checks. It exits 0
+when the checks pass and non-zero when one fails; read a failure with
+`gh run view <run> --log-failed`. Start it again after every push.
 
-- `ready` (default): required checks green, Greptile or Macroscope reviewed the
-  head, and no unresolved threads. Use this to babysit.
-- `green`: required checks only. Use it when the repo has no Greptile or
-  Macroscope.
-- `any-change`: exit on the first event.
+When it exits, read the PR once:
 
-In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`), so each
-line wakes you. Without a monitor, run it as one long command. It ends on its
-own.
+- `gh pr view <pr> --json state,mergeStateStatus,headRefOid,reviews,comments`
+- unresolved review threads:
+  `gh api graphql -F owner=<owner> -F name=<repo> -F pr=<n> -f query='query($owner:String!,$name:String!,$pr:Int!){repository(owner:$owner,name:$name){pullRequest(number:$pr){reviewThreads(last:100){nodes{isResolved path comments(first:1){nodes{author{login} body}}}}}}}'`
 
-Start it again after you push, after you handle an exit 1, and after a resume.
-It remembers what it already reported, so nothing that arrived in between is
-lost. If it says another pid already watches the PR, do not start a second one.
-Kill the old one only if its events do not reach you.
+The PR is ready when the required checks pass on the latest head, Greptile or
+Macroscope has reviewed that head (if the repo uses one), no thread is
+unresolved, and `mergeStateStatus` is neither `BEHIND` nor `DIRTY`. A review
+bot that posts a check has reviewed the head when its check finished. One
+that does not has reviewed it when its review names the head commit or its
+summary comment names the head's short SHA. If a bot has not finished, wait
+for its check with `gh pr checks <pr> --watch` (without `--required`). A bot
+with no check gives that command nothing to wait on. Where the account has
+`gh event listen` (in preview), wait for its review with
+`gh event listen --resource <PR URL> --event com.github.pull_request.review.submitted.v1`.
+Otherwise report the PR as green and waiting for that bot. Skip
+comments from CI and deploy bots such as github-actions and Vercel; the
+checks already carry that news.
 
 With either watcher: when an event needs no action, end your turn without a
 message. Never post or say "still waiting".
@@ -107,16 +112,16 @@ deletes or narrows code.
 Keep an eye on changes to `main` and merge it into the PR branch when needed
 (`git merge origin/main`, then a plain push). Never rebase or force-push. In a
 conflict `main` wins unless the hunk is the change this PR delivers; say which
-side you kept. `pr-wait` reports when
-new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
-before you call the PR ready.
+side you kept. Neither watcher reports a BEHIND branch or base commits that
+touch this PR's files, so check both before you call the PR ready: the
+`mergeStateStatus`, and `git fetch` then `git diff --name-only HEAD...origin/main`
+against `gh pr diff <pr> --name-only`.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
+when the PR is ready on the latest head, or in T3 Code when the merge gate
+passes on it. Merge only when the user explicitly requested it;
 otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Merge the base in,
