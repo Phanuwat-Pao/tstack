@@ -6,8 +6,9 @@ description: Trigger this if the user says 'stack audit'.
 # Stack audit
 
 Check whether a repo still follows its template stack, and report where it
-drifted. The audit reads code only. It never edits, installs, commits or
-pushes. Fixes are a separate request from the user.
+drifted. The audit reads code, and for loading states it runs the app to take
+screenshots. It never edits the repo, adds dependencies, commits or pushes.
+Fixes are a separate request from the user.
 
 ## What to audit, against what
 
@@ -19,6 +20,8 @@ pushes. Fixes are a separate request from the user.
 - **Reference data table:** your instructions may name a repo whose data
   table follows the contract below. Read it when it exists, and cite it in
   findings as the code to copy.
+- **Account and data for screenshots:** your instructions may name a test
+  account and the data it sees. Section 4 uses them to see pages with rows.
 
 Audit what ships, not a stale checkout. Run `git fetch` in both repos. If a
 checkout is behind its default branch on origin, or has local changes, add a
@@ -113,6 +116,91 @@ Findings:
 - a mobile app with its own form approach when the template's Expo app has
   `apps/expo/src/components/ui/form.tsx`
 
+## 4. Loading states and skeletons
+
+While a page waits for data, it shows a skeleton in the shape of the loaded
+page, built from the UI package's `Skeleton` (shadcn,
+`packages/ui/src/skeleton.tsx`). The header, filters, table columns and pager
+are already in place, with grey blocks where text and numbers will go. When
+the data arrives it fills those blocks, and nothing on the page moves.
+
+Use a skeleton wherever the shape is known, which is nearly every page that
+loads data: a route's `loading.tsx`, a `<Suspense fallback>`, the
+`isPending` branch of a query, and the shared data table's `loading` prop,
+which draws skeleton rows. A spinner is still right inside a button while
+its action runs, and for a wait with nothing to draw, such as a callback page
+that redirects.
+
+### In the code
+
+List the loading states with `git ls-files '*loading.tsx'` and
+`git grep -nE "<Suspense|fallback=|isPending|isLoading|Skeleton|animate-pulse|animate-spin|Loader2|Spinner" -- '*.tsx'`.
+Read each one next to the content it stands in for. Findings:
+
+- a spinner, a "Loading" text or an empty screen where the page's shape is
+  known
+- `return null` while loading, so the content pops in with nothing before it
+- a skeleton built from hand-made `animate-pulse` divs instead of the shared
+  `Skeleton`
+- a skeleton that does not match what it stands in for: a card for a table,
+  fewer columns, fewer rows than the page size, no header, filters or pager
+  when the loaded page has them, or blocks of another height
+- a list page that does not pass `loading` to the shared `DataTable`
+
+### On screen
+
+The code shows which loading states exist. Only a screenshot shows whether a
+skeleton looks like the page. Take them for every page that loads data: each
+list page from section 2, each detail page, and each page with a
+`loading.tsx` or a `Suspense` fallback.
+
+1. Start the app with the repo's own dev command and `.env`, on a free port,
+   as a background task of your session. Do not start a database or a
+   container for it. Stop the server when you are done.
+2. Use data. An empty list shows its empty state, and a skeleton compared
+   with an empty state tells you nothing. Sign in with the account your
+   instructions name for audits. Without one, say which pages you could not
+   see with rows.
+3. Screenshot each page in three states at the same viewport (1280 by 800
+   works), with any browser tool you have, such as Playwright from the repo's
+   e2e app or your harness's browser:
+   - **First paint.** Load the page with JavaScript off. React streams
+     resolved content into a hidden element and swaps it in with a script,
+     so with scripts off the screen keeps what the server sent first:
+     `loading.tsx`, `Suspense` fallbacks and queries rendered as pending.
+   - **Pending.** JavaScript on, with the API requests (`/api/`) held for a
+     few seconds, for example with Playwright's `page.route`. This is what
+     the user sees while client queries load.
+   - **Loaded.** The same page once those requests finish.
+
+   Put the three side by side in one image, so you compare like with like.
+   With scripts off, a theme that a script sets (next-themes) does not
+   apply, so a dark page can paint light first. Compare shapes, not colors.
+   Also sum the layout shift from first render to loaded: a
+   `PerformanceObserver` for `layout-shift` entries, added before the page
+   loads. Save the shots under `~/.cache/stack-audit/<repo>-shots/`. Check
+   the final URL too. A page that redirects (no session, missing permission)
+   shows the redirect target, not itself.
+4. Judge both loading shots against the loaded one:
+   - Same frame: header, sidebar, title, filters and pager in the same
+     places.
+   - Same shape: a table skeleton has the same columns and as many rows as
+     the page size, a card grid has cards of the same size, a form has the
+     same fields.
+   - Nothing moves: layout shift at most 0.1 (Google's "good" limit) and
+     about the same page height. More than that means the skeleton has the
+     wrong size.
+   - A spinner in a loading shot of a page with a known shape is a finding,
+     unless it sits in a button.
+   - An empty first paint with a skeleton only in the pending shot means the
+     page draws nothing until JavaScript runs. A `loading.tsx` or a
+     server-rendered fallback shows the skeleton sooner.
+
+If the app cannot run (no `.env`, the database does not answer), do the code
+check and say in the report that there are no screenshots and why. If the
+template's own pages fail this section, report it as template drift, as in
+section 2.
+
 ## Report
 
 Start with one line per area: aligned, drift, or missing.
@@ -122,8 +210,10 @@ Start with one line per area: aligned, drift, or missing.
 | Dependencies and tooling | drift | 3 majors behind, ESLint instead of ultracite |
 | Data tables | drift | 4 of 9 list pages page in the browser |
 | Forms | aligned | 12 forms, all `useAppForm` |
+| Loading states | drift | 3 of 11 pages show a spinner, the users table skeleton has 5 rows for 20 |
 
 Then each finding, most important first: the file and line, what the repo
 does, what the template does instead (with the template's file), and the
-size of the change to align it. Count everything you checked, not only what
+size of the change to align it. For loading states, add the path of the
+screenshot that shows it. Count everything you checked, not only what
 failed, so "aligned" has evidence. Finish with the commits you audited.
