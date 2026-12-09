@@ -58,3 +58,11 @@ of it, then one line with the count:
     1,234 / 5,000
 
 No heading, no preamble, no explanation after the count.
+
+## Changes
+
+When a message you already gave changes, because the user asks for a change
+or because you find something in it that is wrong, reply with the whole new
+message in the format above, counted again. Never tell the user which words
+to delete, add or replace, even for a one-word change. The user copies the
+message from the code block and should never have to edit it by hand.
