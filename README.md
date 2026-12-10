@@ -17,7 +17,7 @@ not.
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
-| `line-message` | "line message" | Writes one Thai LINE message in a copy block, counted to fit LINE's 5,000-character limit. |
+| `line-message` | "line message" | Writes one Thai LINE message in a copy block, checks every line against its evidence, and counts it to fit LINE's 5,000-character limit. |
 | `stack-audit` | "stack audit" | Checks a repo against its template stack: dependencies and tooling, shadcn data tables on TanStack Table with server-side page-number paging, TanStack Form, and skeletons while pages load, compared with the loaded page in screenshots. Changes nothing. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 

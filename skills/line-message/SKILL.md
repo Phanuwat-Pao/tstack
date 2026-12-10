@@ -47,6 +47,37 @@ bot or Official Account message.
    and background first. Keep every fact the reader must act on. Only if it
    still does not fit, tell the user in one line what you left out.
 
+## Fact-check
+
+The reader acts on every line as written, so check each one before you
+reply. Do it after the message is complete, every time, including for a
+changed message.
+
+1. Go through the message line by line. Each line makes a claim: a fact, a
+   time, a number, a value to type, an instruction, or a promise.
+2. Find the evidence for each claim in this session: command output, a log
+   line, a file, a message in the thread. Read it again instead of trusting
+   your memory or a summary. If the evidence is not there, run the read-only
+   check that gets it. If you cannot get it, cut the line or say only what
+   is known.
+3. Look hardest for these, which are the usual mistakes:
+   - A guess written as a fact, such as why something happened or who did
+     it. Write what was seen instead: "the error shows no IP", not "the IP
+     was lost when you copied it".
+   - A limit stated as absolute ("this cannot work") when you only know that
+     one way did not work. Check whether another way does before you write
+     it, or leave it out.
+   - Something true only up to when you checked, such as "nobody has tried
+     since". Give the time you checked.
+   - A promise in the user's name ("I will add it") that the user has not
+     agreed to.
+   - A date, a time or a time zone converted wrongly, or a host, value or
+     command that differs from the source by a character.
+4. Fix or cut every line that fails, then count again.
+
+If the reader cannot act without a claim you could not check, say so in one
+line after the count.
+
 ## Reply format
 
 Reply with the message in one `text` code block so the copy button takes all
@@ -57,12 +88,14 @@ of it, then one line with the count:
     ```
     1,234 / 5,000
 
-No heading, no preamble, no explanation after the count.
+No heading, no preamble, no explanation after the count, apart from the one
+line the fact-check or the length check may need.
 
 ## Changes
 
-When a message you already gave changes, because the user asks for a change
-or because you find something in it that is wrong, reply with the whole new
-message in the format above, counted again. Never tell the user which words
-to delete, add or replace, even for a one-word change. The user copies the
-message from the code block and should never have to edit it by hand.
+When a message you already gave changes, because the user asks for a change or
+because you find something in it that is wrong, reply with the whole new
+message in the format above, fact-checked and counted again. Never tell the
+user which words to delete, add or replace, even for a one-word change. The
+user copies the message from the code block and should never have to edit it
+by hand.
