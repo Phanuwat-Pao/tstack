@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Climbing"
+  short_description: "Screenshot, rate and fix every screen in rounds until all score above 9"
+  default_prompt: "Use $ui-climbing to screenshot every screen of this app, rate them, and fix them in rounds until every screen scores above 9."
