@@ -19,7 +19,8 @@ between rounds to ask whether to continue. It does not cover a push, a
 release, or a write to data that real people use.
 
 Text after "UI climbing" narrows it: an area, a URL, "phone only", another
-bar. Without it, climb the whole app in the current repo.
+bar. Without it, climb the whole app in the current repo, at all three sizes
+below.
 
 Improve the look the app has. Keep its brand colors, fonts, logo and overall
 style, and keep what each screen does. A new visual style is a separate
@@ -39,8 +40,12 @@ screen list, shooting script, rubric and decisions.
   - What a route hides: tabs, dialogs, menus, each step of a wizard, a form
     showing its validation errors, an empty list, an error page.
   - Every role that sees something different, and the signed-out pages.
-  - The sizes people use: desktop 1440 by 900 and phone 390 by 844 by
-    default. A tool only used at a desk needs no phone shot.
+  - Every screen at three sizes, one shot each: 1080p desktop (1920 by
+    1080), tablet held upright (820 by 1180) and phone (390 by 844). Tablet
+    and phone shots emulate touch. Add 1440 by 900 when the layout there
+    differs from 1080p, for example with fewer columns open. Leave a size
+    out only when the app can't be used on it, such as a tool that needs a
+    desk.
 
   List what you leave out, with the reason, and put it in the final report.
 - **Account and data.** Use the test account your instructions name, on dev
@@ -51,17 +56,20 @@ screen list, shooting script, rubric and decisions.
   another browser tool, and use the same one every round. It takes a round
   folder and an optional list of screens, so fixers can shoot their own. It
   must:
+  - take the size as an argument and put it in the file name
   - sign in once per role and reuse the session, because sign-ins are rate
     limited
   - use the app's main language and time zone
-  - wait until fonts are in and no skeleton or spinner is left
+  - wait until fonts are in, no skeleton or spinner is left and every
+    animation that ends has ended. A dialog still fading in looks missing.
   - capture the full content height by growing the window to fit it, also
     when the page scrolls inside a panel. A stitched full-page shot puts
     fixed bars in the middle of the page.
   - record for each shot the final URL, the status, console errors, failed
     requests, whether the page scrolls sideways, and any text under 12 px or
-    below 4.5:1 contrast, which nobody can measure from an image. Leave
-    disabled controls out of that.
+    below 4.5:1 contrast, which nobody can measure from an image. On tablet
+    and phone also any touch target under 40 px. Leave disabled controls out
+    of that.
 - **`RUBRIC.md`.** Copy the rubric below and fill in the product: who uses
   it, on what device, in which language, and the look to keep. Do not change
   the scale after round 1, or the rounds stop being comparable.
@@ -82,10 +90,14 @@ If you are on the default branch, make a branch first.
    unstyled, blank, still loading, or redirected to the sign-in page. An
    error the app really shows is a finding, so keep that one. Open a few
    yourself. Once per climb, and again after layout changes, also load every
-   screen at 768 and 1024 wide and list those that scroll sideways.
+   screen at 768, 1024 and 1366 wide and list those that scroll sideways.
+   Then, at each size, click through the main action and check that the page
+   itself has not moved. One `scrollIntoView` can push the header out of view
+   at 1080p only, where more panels are open.
 3. **Rate with fresh subagents** that did not fix anything, at most six at a
-   time. Give each 20 to 30 shots from one area, so it sees sibling screens
-   together. Without subagents, rate them yourself, and say so in the report.
+   time. Give each 20 to 30 shots of one size from one area, so it sees
+   sibling screens together. Without subagents, rate them yourself, and say
+   so in the report.
 
 Each rater gets the rubric, `DECISIONS.md`, its list of shots with what the
 script recorded for them and, from round 2 on, last round's ratings of the
@@ -146,8 +158,10 @@ the first was low.
 >    that say what to do, one submit button.
 > 6. **States.** Empty, error and success states say what to do next.
 > 7. **Words.** Plain and natural in the app's language, one word per thing.
-> 8. **Phone.** Nothing cut off, touch targets at least 40 px, fixed bars
->    cover nothing.
+> 8. **Size.** The layout uses the room it has. 1080p shows more at once, not
+>    the same column with wide margins. A tablet works without hover, so icons
+>    have words. On a phone nothing is cut off. On tablet and phone touch
+>    targets are at least 40 px, and fixed bars cover nothing.
 > 9. **Consistency.** The same job looks the same on every screen.
 > 10. **Accessibility.** Readable contrast, icons whose meaning is clear,
 >     color never the only signal.
@@ -208,8 +222,8 @@ Never lower the bar, soften the rubric, or count the average instead.
 ## 5. Finish
 
 The climb is done when one full round, shot after the last code change, has
-every screen above 9. A 9.0 does not pass. If you change anything after those
-shots, shoot and rate again.
+every screen above 9 at every size. A 9.0 does not pass. If you change
+anything after those shots, shoot and rate again.
 
 Then clean up. Stop the servers you started, by the PID or task you recorded.
 Delete saved sessions and any scratch database you made. Keep the shots of
@@ -219,9 +233,10 @@ and decisions for the next climb.
 Report:
 
 - One line: how many screens, all above 9 or not, and after how many rounds.
-- A table with one row per round: average, lowest, screens above 9.
+- A table with one row per round: average, lowest, screens above 9. Give
+  the last round one row per size.
 - Three to five before and after pairs, side by side, of the screens that
-  changed most.
+  changed most, from more than one size.
 - What changed for people who use the app, and any bugs fixed on the way.
 - The decisions, the screens left out and why, and the commits.
 - Anything only the user can settle, with the screen it holds back.
