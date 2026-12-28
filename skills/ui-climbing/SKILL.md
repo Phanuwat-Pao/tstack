@@ -84,6 +84,23 @@ If you are on the default branch, make a branch first.
 
 ## 2. Shoot and rate
 
+From round 2 on, first clear out what the climb no longer reads. Screenshots
+fill a disk quickly: one climb wrote over 25 GB of agent logs in three days.
+
+- **Screenshots: keep two rounds**, the last one and the one you are about to
+  shoot. You compare them to see which shots changed, and nothing reads older
+  ones. Delete the images of every earlier round, extra rounds such as
+  `round-12a` included, but keep its ratings, issues and notes. Before round
+  1's images go, copy its twelve lowest-scoring shots to `before/` for the
+  final report.
+- **Agent logs: delete those of every earlier round.** Claude Code keeps each
+  subagent's log, with every image it opened, in
+  `~/.claude/projects/<project>/<session>/subagents/`. Nothing in a climb
+  reads them, because the ratings and reports are already in the round's
+  folder. Delete only logs of this climb's raters, fixers and auditors whose
+  brief names an earlier round and which have finished. Never touch the main
+  conversation's log or another session's folder.
+
 1. **Shoot every screen** into `round-<N>/`. Every round takes all of them,
    passing ones too.
 2. **Check the shots before anyone rates them.** Reshoot any that are
@@ -227,8 +244,9 @@ anything after those shots, shoot and rate again.
 
 Then clean up. Stop the servers you started, by the PID or task you recorded.
 Delete saved sessions and any scratch database you made. Keep the shots of
-the first and last round and delete the others. Keep the list, script, rubric
-and decisions for the next climb.
+the last round and `before/`, and delete the other shots and the climb's
+remaining agent logs. Keep the list, script, rubric, decisions and ratings
+for the next climb.
 
 Report:
 
