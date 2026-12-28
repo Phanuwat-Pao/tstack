@@ -40,12 +40,7 @@ before/after captures). When no permanent test cleared the repo's bar, write
 
 End the description with the model name and harness that made the changes, for
 example `Created with <model> in <harness>.` Include subagent models that wrote
-part of the change. Use the human-readable model name reported by the harness,
-runtime info, or model catalog rather than a raw slug. Treat models reported by
-the harness as public by default; do not omit or replace a known model name
-because it is newer than your training cutoff or unfamiliar. Use the harness
-name alone only when the harness does not expose a model identity, and never
-substitute another model's name.
+part of the change. Name each model as the `leaving-pr-comments` skill says.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.

@@ -26,6 +26,7 @@ not.
 Some skills call others. Install the ones they need too:
 
 - `full-send` and `full-stop` use `babysit-pr`.
+- `catch-up` uses `modernize`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 

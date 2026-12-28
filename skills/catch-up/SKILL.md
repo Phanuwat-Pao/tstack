@@ -50,17 +50,10 @@ work is still needed or when dropping is a borderline call.
 ## 2B. CONTINUE — modernize and ELI5
 
 1. **Modernize:**
-   - Check base-branch changes since divergence for conceptual conflicts
-     (changed APIs, invariants, or deleted/moved paths). A clean merge does
-     not prove the implementation still fits.
+   - Use `modernize` to check for drift, merge the base in and push, in a
+     disposable worktree if the active one has uncommitted user edits.
    - If the goal still holds but the implementation no longer fits, stop before
      pushing and note the smallest credible rewrite in the ELI5.
-   - Otherwise merge the freshly fetched base in (`git merge origin/<base>`,
-     in a disposable worktree if the active one has uncommitted user edits).
-     In a conflict the base wins unless the hunk is the change this PR
-     delivers. Compare the PR's diff before and after the merge to verify
-     intent, run focused checks for the touched area, and push with a plain
-     `git push`.
    - With no PR yet, merge the latest base into a clean local branch and leave
      dirty edits untouched.
 2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
