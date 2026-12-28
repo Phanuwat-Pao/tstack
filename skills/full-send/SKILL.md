@@ -11,9 +11,10 @@ Only assume this autonomy when the user explicitly says "full send".
 ## Permissions granted
 
 - Merge the PR once the merge gate passes.
-- Merge the default branch into this task's branch and push it. Never rebase
-  or force-push, `--force-with-lease` included. In a conflict the default
-  branch wins unless the hunk is the change this PR delivers.
+- Merge the base branch (the one the PR merges into, usually the default
+  branch) into this task's branch and push it. Never rebase or force-push,
+  `--force-with-lease` included. In a conflict the base wins unless the hunk
+  is the change this PR delivers.
 - Run whatever direct proof or tests the change needs without asking first
   (including browser, simulator/device, app, or dev-server checks). This
   overrides ask-first test rules, not repo rules on *how* to test or what
@@ -26,8 +27,8 @@ Only assume this autonomy when the user explicitly says "full send".
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Open the PR:** Merge the latest default branch in (`git fetch`, then
-   `git merge origin/<default>`), never rebase, and open a real PR (not a
+3. **Open the PR:** Merge the latest base branch in (`git fetch`, then
+   `git merge origin/<base>`), never rebase, and open a real PR (not a
    draft) with a short problem/fix summary, a Verification note (`Tests kept:
    none` is fine), and your model/harness blurb. Attach screenshots when they
    help and you have a way to upload them.
@@ -47,8 +48,8 @@ All true on the latest commit:
 - Required checks are green and review bots finished (each finding fixed or
   dismissed with a reason; ignore bot "needs human review" stamps if confident).
 - No human review still requests changes.
-- Branch is up to date with the default branch and mergeable (`BEHIND` or
-  `DIRTY` means merge the default branch in and re-verify).
+- Branch is up to date with the base branch and mergeable (`BEHIND` or
+  `DIRTY` means merge the base in and re-verify).
 
 ## Asking the user
 

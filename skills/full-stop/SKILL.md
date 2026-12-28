@@ -25,8 +25,8 @@ merge it.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Open the PR:** Merge the latest default branch in (`git fetch`, then
-   `git merge origin/<default>`), never rebase, and open a real PR (not a
+3. **Open the PR:** Merge the latest base branch in (`git fetch`, then
+   `git merge origin/<base>`), never rebase, and open a real PR (not a
    draft) with a short problem/fix summary, a Verification note (`Tests kept:
    none` is fine), and your model/harness blurb. Attach screenshots when they
    help and you have a way to upload them.

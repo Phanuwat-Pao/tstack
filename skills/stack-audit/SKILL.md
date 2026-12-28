@@ -237,7 +237,7 @@ Start with one line per area: aligned, drift, or missing.
 | Dependencies and tooling | drift | 3 majors behind, ESLint instead of ultracite |
 | Data tables | drift | 4 of 9 list pages page in the browser |
 | Forms | aligned | 12 forms, all `useAppForm` |
-| Loading states | drift | 3 of 11 pages show a spinner, the users table skeleton has 5 rows for 20 |
+| Loading states | drift | 3 of 11 pages show a spinner, the users table skeleton has 4 columns for 7 |
 
 Then each finding, most important first: the file and line, what the repo
 does, what the template does instead (with the template's file), and the

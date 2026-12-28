@@ -51,13 +51,16 @@ when GraphQL is low.
 
 ## Base branch and merge
 
-- Run `git fetch` and check `main` before calling the PR ready or merging
+- `<base>` is the branch the PR merges into, which is not always `main`:
+  `gh pr view <pr> --json baseRefName`.
+- Run `git fetch` and check `<base>` before calling the PR ready or merging
   (neither watcher reports `BEHIND`). Merge the base in if the PR is `BEHIND`
   or `DIRTY`, or if new base commits touch this PR's files
-  (`git diff --name-only HEAD...origin/main` against `gh pr diff <pr> --name-only`).
-- Update the branch with `git merge origin/main` and a plain push. Never rebase
-  or force-push, `--force-with-lease` included. In a conflict `main` wins
-  unless the hunk is the change this PR delivers; say which side you kept.
+  (`git diff --name-only HEAD...origin/<base>` against
+  `gh pr diff <pr> --name-only`).
+- Update the branch with `git merge origin/<base>` and a plain push. Never
+  rebase or force-push, `--force-with-lease` included. In a conflict the base
+  wins unless the hunk is the change this PR delivers; say which side you kept.
 - If another PR makes this one obsolete, unwatch, report it, and ask before
   closing unless closure was authorized.
 - Merge only if explicitly requested; otherwise unwatch and report that the PR

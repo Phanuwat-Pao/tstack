@@ -11,7 +11,7 @@ and reply with that message and nothing more.
 ## What goes in it
 
 - Text after "line message" is the topic or the reader, for example
-  "line message to the Cryoviva team about tonight's maintenance". Follow it.
+  "line message to the hospital team about tonight's maintenance". Follow it.
 - With no text after it, turn the latest result in this thread into a message
   for the people affected: what changed, what they need to do, and when.
 - Write for the reader, not for an engineer reading the logs. Leave out file
