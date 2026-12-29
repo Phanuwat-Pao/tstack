@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Cut"
+  short_description: "Build on a whole copy of T3 Code, and cut only what a separate agent accepts"
+  default_prompt: "Use $t3-cut to have one separate agent judge every feature this repo cut from T3 Code, and put back the ones with a weak reason."
